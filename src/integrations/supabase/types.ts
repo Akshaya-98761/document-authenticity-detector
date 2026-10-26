@@ -14,7 +14,39 @@ export type Database = {
   }
   public: {
     Tables: {
-      [_ in never]: never
+      document_checks: {
+        Row: {
+          confidence: number
+          created_at: string
+          document_type: string
+          file_name: string
+          id: string
+          summary: string
+          user_id: string
+          verdict: string
+        }
+        Insert: {
+          confidence: number
+          created_at?: string
+          document_type?: string
+          file_name: string
+          id?: string
+          summary?: string
+          user_id?: string
+          verdict: string
+        }
+        Update: {
+          confidence?: number
+          created_at?: string
+          document_type?: string
+          file_name?: string
+          id?: string
+          summary?: string
+          user_id?: string
+          verdict?: string
+        }
+        Relationships: []
+      }
     }
     Views: {
       [_ in never]: never
