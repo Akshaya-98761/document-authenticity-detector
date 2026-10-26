@@ -26,7 +26,7 @@ export const analyzeDocument = createServerFn({ method: "POST" })
   )
   .handler(async ({ data, context }) => {
     if ((data.base64.length * 3) / 4 > MAX_BYTES) throw new Error("File is larger than 8 MB.");
-    const apiKey = process.env.LOVABLE_API_KEY;
+    const apiKey = process.env['LOVABLE_API_KEY'];
     if (!apiKey) throw new Error("AI is not configured.");
 
     const { createOpenAI } = await import("@ai-sdk/openai");
