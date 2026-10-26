@@ -41,10 +41,7 @@ export const analyzeDocument = createServerFn({ method: "POST" })
     });
 
     const bytes = Uint8Array.from(atob(data.base64), (c) => c.charCodeAt(0));
-    const filePart =
-      data.mimeType === "application/pdf"
-        ? { type: "file" as const, data: bytes, mediaType: "application/pdf", filename: data.fileName }
-        : { type: "image" as const, image: bytes, mediaType: data.mimeType };
+    const filePart = { type: "file" as const, data: bytes, mediaType: data.mimeType, filename: data.fileName };
 
     let text: string;
     try {
